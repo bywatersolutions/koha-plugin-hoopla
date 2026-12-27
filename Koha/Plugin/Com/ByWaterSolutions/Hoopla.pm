@@ -58,7 +58,7 @@ sub new {
 
 sub opac_js {
     my ( $self ) = @_;
-    return q|<script>var our_cloud_lib = "| . $self->retrieve_data('library_id') . q|";</script>
+    return q|<script>var our_cloud_lib = "| . ( $self->retrieve_data('default_library_id') // q{} ) . q|";</script>
              <script src="/api/v1/contrib/hoopla/static/js/hoopla.js"></script>
     |;
 }
